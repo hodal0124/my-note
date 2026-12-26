@@ -38,3 +38,20 @@ export function summarize(rows, cols) {
   return { people: rows.length, posts: posted.length, stats, key, rate: base && re.length ? sum(seen.map(r => sum(re.map(i => r[i] ?? 0)))) / base * 100 : null,
     top: posted.filter(r => r[key] != null).sort((a, b) => b[key] - a[key]).slice(0, 10) };
 }
+
+/* ---------- 통장 표 붙여넣기 ---------- */
+const GUESS = [['주택청약', /청약/], ['가상자산', /코인|비트|가상자산|crypto/i], ['연금저축', /연금|irp/i], ['ISA', /isa/i], ['CMA', /cma/i], ['적금', /적금/], ['주식·ETF', /주식|etf|증권/i], ['부채', /대출|부채/], ['현금', /현금/]];
+const day = s => { const m = /(?<!\d)(\d{4}|\d{2})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})(?!\d)/.exec(s || ''); if (!m) return ''; const y = +m[1] + (m[1].length === 2 ? 2000 : 0), d = new Date(Date.UTC(y, m[2] - 1, +m[3])); return d.getUTCMonth() + 1 === +m[2] && d.getUTCDate() === +m[3] ? d.toISOString().slice(0, 10) : ''; };
+const money = s => number((s || '').replace(/원$/, '').trim());
+export function readAccounts(text, types) {
+  const all = parse(text), h = all.slice(0, 5).findIndex(r => r.some(x => /잔액|금액/.test(x)) && r.some(x => /계좌|통장|이름/.test(x)));
+  if (h < 0) return null;
+  const col = re => all[h].findIndex(x => re.test(x)), c = { name: col(/계좌|통장|이름/), type: col(/종류|유형/), open: col(/잔액/) < 0 ? col(/금액/) : col(/잔액/), plan: col(/매달|매월|월\s*납입|월\s*입금/), day: col(/입금일|납입일/), end: col(/만기/), memo: col(/비고|메모/) };
+  const ok = [], bad = [];
+  for (const r of all.slice(h + 1)) { const get = k => c[k] < 0 ? '' : r[c[k]] || '', name = get('name'), memo = get('memo'); if (TOTAL.test(name) || !name) continue;
+    const open = money(get('open')); if (open == null) { bad.push(name); continue; }
+    // 따로 열이 없으면 비고의 '27.04.19 만기', '월 50만'에서 읽는다.
+    const inMemo = /월\s*([\d,.]+\s*[만천]?)\s*원?/.exec(memo.replace(/\d{2,4}[.\-/]\d{1,2}[.\-/]\d{1,2}/g, '')), d = Number(get('day').replace(/[^\d]/g, ''));
+    ok.push({ name: name.slice(0, 60), type: types.includes(get('type')) ? get('type') : GUESS.find(([, re]) => re.test(name))?.[0] ?? '예금', open, plan: (c.plan >= 0 ? money(get('plan')) : inMemo && money(inMemo[1])) ?? 0, day: d >= 1 && d <= 31 ? d : '', end: day(get('end')) || (/만기/.test(memo) ? day(memo) : ''), memo: memo.slice(0, 200) }); }
+  return { ok, bad };
+}
