@@ -15,7 +15,7 @@ export function number(s) {
   const m = /^(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s*(만|천|k|m)?\s*(회|개|건|명)?$/i.exec(s || ''); if (!m) return null;
   return Math.round(Number(m[1].replace(/,/g, '') + (m[2] || '')) * ({ 만: 1e4, 천: 1e3, k: 1e3, m: 1e6 }[m[3]?.toLowerCase()] || 1) * 100) / 100;
 }
-const METRIC = /조회|좋아요|댓글|저장|공유|도달|노출|재생|방문|공감|스크랩|반응|view|like|comment|save|share|reach|impression/i;
+const METRIC = /조회|좋아요|댓글|저장|공유|도달|노출|재생|방문|공감|스크랩|반응|관심|채팅|문의|단골|클릭|view|like|comment|save|share|reach|impression/i;
 const NOT = /일자|날짜|여부|순위|링크|url|키워드/i, TOTAL = /^(총\s*)?(합계|총합|총계|소계|평균|계|total|sum|average|avg)$/i;
 export function read(text) {
   const all = parse(text); if (!all.length) return null;
