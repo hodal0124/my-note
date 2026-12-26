@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; frame-src https://*.firebaseapp.com; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>나의 기록</title>
+<link rel="stylesheet" href="fonts/pretendard.css"><link rel="stylesheet" href="style.css">
+</head><body>
+<div id="gate"><svg class="ros" aria-hidden="true"></svg><div class="box"><h1>나의 기록</h1><div id="step"><p>불러오는 중</p></div></div></div>
+<div id="app" hidden>
+<aside><p class="logo">나의 기록</p><nav aria-label="메뉴"><button data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>대시보드</button><button data-v="accounts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v12H3zM3 11h18M7 15h4"/></svg>통장 관리</button><button data-v="monthly"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M8 14h3M13 14h3"/></svg>월별 입금</button><button data-v="career"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/></svg>커리어</button></nav><button id="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6"/></svg>설정</button></aside>
+<div class="body"><header><h1 id="tt"></h1><span id="st" role="status"></span><button id="hide"></button><button id="lock">잠그기</button></header><main id="view"></main></div></div>
+<dialog id="dlg"></dialog>
+<script type="module" src="app.js"></script></body></html>

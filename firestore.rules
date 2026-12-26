@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // OWNER_UID를 본인의 사용자 ID로 바꿔 Firebase 콘솔에 붙여 넣습니다.
+    // 실제 ID를 넣은 버전은 이 저장소에 올리지 않습니다.
+    match /users/{uid}/vault/{id} {
+      allow read: if request.auth != null && request.auth.uid == uid && uid == 'OWNER_UID';
+      allow create, update: if request.auth != null && request.auth.uid == uid && uid == 'OWNER_UID'
+        && request.resource.data.keys().hasOnly(['rev', 'at', 'blob'])
+        && request.resource.data.rev is int && request.resource.data.at is int
+        && request.resource.data.blob is string && request.resource.data.blob.size() < 900000;
+    }
+  }
+}
