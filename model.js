@@ -1,5 +1,5 @@
 export const TYPES = ['예금', '적금', 'CMA', '연금저축', 'ISA', '주식·ETF', '주택청약', '가상자산', '현금', '기타 자산', '부채'];
-export const blank = () => ({ accounts: [], companies: [], clients: [], results: [], camps: [] });
+export const blank = () => ({ accounts: [], companies: [], clients: [], results: [], camps: [], goals: [] });
 export const ym = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
 export const shift = (m, n) => { const [y, k] = m.split('-').map(Number); return ym(new Date(y, k - 1 + n, 1)); };
 const upto = (map, m) => Object.entries(map).reduce((t, [k, v]) => k <= m ? t + v : t, 0);
